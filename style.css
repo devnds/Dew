@@ -265,9 +265,10 @@ a { color: var(--blue); transition: .2s ease; }
 
 .back:hover { opacity: .7; }
 
+/* all 2: rodapé com cor de fundo e espaçamento interno */
 .footer {
     padding: 22px 10px;
-    background: var(--navy);
+    background-color: var(--navy);
     text-align: center;
 }
 
@@ -277,4 +278,60 @@ a { color: var(--blue); transition: .2s ease; }
     .banner { min-height: 260px; }
     .banner h1 { font-size: 26px; }
     .product { flex-basis: 100%; }
+}
+
+/* all 1: oculta cabeçalho e rodapé ao imprimir */
+@media print {
+    .header,
+    .footer {
+        display: none;
+    }
+}
+
+/* ct-tvs 1, 2, 3, 5: grid container (refatorado de flex para grid) */
+.page-category-tvs .products-list {
+    display: grid;
+    padding: 20px;
+    gap: 10px 20px;                                  /* linha 10px, coluna 20px */
+    grid-auto-flow: row;                             /* itens lado a lado */
+    grid-template-columns: 1fr 1fr 1fr;              /* 3 colunas de largura igual */
+    grid-template-rows: auto;                        /* 1 linha */
+    justify-content: normal;                         /* zera o space-evenly do flex */
+    justify-items: center;                           /* centraliza os itens no eixo da linha */
+    align-items: stretch;                            /* itens preenchem a altura vertical */
+    align-content: center;                           /* centraliza o grid no eixo da coluna */
+    overflow: hidden;                                /* evita estourar a listagem */
+    /* ct-tvs 4: áreas do template */
+    grid-template-areas: "product1 . product2";
+}
+
+/* ct-tvs 1, 3: grid items */
+.page-category-tvs .product {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ct-tvs 4: áreas de cada produto */
+.page-category-tvs .product-1 { grid-area: product1; }
+.page-category-tvs .product-2 { grid-area: product2; }
+
+/* ct-tvs 6: media queries */
+/* tablet */
+@media (max-width: 1024px) {
+    .page-category-tvs .products-list {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: none;
+    }
+
+    .page-category-tvs .product-1,
+    .page-category-tvs .product-2 {
+        grid-area: auto;
+    }
+}
+
+/* celular */
+@media (max-width: 768px) {
+    .page-category-tvs .products-list {
+        grid-template-columns: 1fr;
+    }
 }
